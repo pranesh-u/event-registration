@@ -1,0 +1,22 @@
+{
+  "name": "event-registration",
+  "version": "1.0.0",
+  "description": "Event Registration Web Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test:selenium": "node tests/selenium.e2e.js",
+    "test:playwright": "node tests/playwright.e2e.js",
+    "test:playwright:api": "node tests/playwright.api.e2e.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.3",
+    "selenium-webdriver": "^4.31.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0"
+  }
+}

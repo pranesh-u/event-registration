@@ -1,0 +1,63 @@
+{
+  "id": "0f82df45-cba5-4ab9-b311-49ccf13f2d46",
+  "name": "local-event-registration",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "enabled": true
+    },
+    {
+      "key": "token",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "eventId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "organizerEmail",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "studentEmail",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "organizerUsername",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "studentUsername",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "eventDate",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "eventName",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "blockedEventName",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "suffix",
+      "value": "",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-04-02T00:00:00.000Z"
+}

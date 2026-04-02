@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Event Registration</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Welcome back, <span id="userName">User</span></p>
+            </div>
+            <div class="header-actions">
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- User Info Card -->
+            <div class="dashboard-card user-info-card">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-details">
+                    <h2 id="userDisplayName">User</h2>
+                    <p id="userRole">Role: Student</p>
+                    <p id="userEmail">email@example.com</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="dashboard-card actions-card">
+                <h3>Quick Actions</h3>
+                <div class="action-buttons">
+                    <button id="registerEventBtn" class="btn btn-primary">
+                        Register for Event
+                    </button>
+                    <button id="viewRegistrationsBtn" class="btn btn-secondary">
+                        View My Registrations
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard-card available-events-card" id="availableEventsCard" style="display: none;">
+                <div class="section-header">
+                    <div>
+                        <h3>Available Events</h3>
+                        <p class="section-subtitle">Choose an event and register before the venue reaches full capacity.</p>
+                    </div>
+                    <button id="refreshEventsBtn" class="btn btn-secondary btn-sm" type="button">
+                        Refresh
+                    </button>
+                </div>
+                <div id="availableEventsList"></div>
+            </div>
+
+            <!-- Registrations List -->
+            <div class="dashboard-card registrations-card" id="registrationsCard" style="display: none;">
+                <h3 id="registrationsTitle">My Registrations</h3>
+                <div id="registrationsList"></div>
+            </div>
+
+            <div class="dashboard-card organizer-events-card" id="organizerEventsCard" style="display: none;">
+                <div class="section-header">
+                    <div>
+                        <h3>My Organized Events</h3>
+                        <p class="section-subtitle">Events created from this organizer account.</p>
+                    </div>
+                    <button id="refreshOrganizerEventsBtn" class="btn btn-secondary btn-sm" type="button">
+                        Refresh
+                    </button>
+                </div>
+                <div id="organizerEventsList"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Event Registration System</p>
+        </footer>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

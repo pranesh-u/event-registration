@@ -1,0 +1,379 @@
+{
+  "info": {
+    "_postman_id": "9a88f7d8-0ec1-4ad5-9f5b-0a8e8152f0c2",
+    "name": "Event Registration API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.environment.get('suffix')) {",
+          "  pm.environment.set('suffix', Date.now().toString());",
+          "}",
+          "const suffix = pm.environment.get('suffix');",
+          "pm.environment.set('organizerEmail', `org_postman_${suffix}@mail.test`);",
+          "pm.environment.set('studentEmail', `student_postman_${suffix}@mail.test`);",
+          "pm.environment.set('organizerUsername', `org_postman_${suffix}`);",
+          "pm.environment.set('studentUsername', `student_postman_${suffix}`);",
+          "if (!pm.environment.get('eventDate')) {",
+          "  const d = new Date();",
+          "  d.setDate(d.getDate() + 35);",
+          "  pm.environment.set('eventDate', d.toISOString().split('T')[0]);",
+          "}",
+          "if (!pm.environment.get('eventName')) {",
+          "  pm.environment.set('eventName', `Postman Event ${suffix}`);",
+          "}",
+          "if (!pm.environment.get('blockedEventName')) {",
+          "  pm.environment.set('blockedEventName', `Blocked Venue Attempt ${suffix}`);",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Register Organizer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{organizerUsername}}\",\n  \"email\": \"{{organizerEmail}}\",\n  \"password\": \"Pass1234!\",\n  \"role\": \"organizer\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Register organizer status 201', function () { pm.response.to.have.status(201); });",
+              "const body = pm.response.json();",
+              "pm.environment.set('organizerId', body.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Login Organizer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{organizerEmail}}\",\n  \"password\": \"Pass1234!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login organizer status 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.environment.set('token', body.data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Create Event (Organizer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventName\": \"{{eventName}}\",\n  \"eventType\": \"workshop\",\n  \"eventDate\": \"{{eventDate}}\",\n  \"timeSlot\": \"afternoon\",\n  \"venue\": \"conference-room-a\"\n}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Create event status 201', function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - List Events",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/events"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('List events status 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test('Events returned', function () { pm.expect(Array.isArray(body.data)).to.eql(true); pm.expect(body.data.length).to.be.above(0); });",
+              "const found = body.data.find(e => e.eventName === pm.environment.get('eventName'));",
+              "pm.test('Created event found', function () { pm.expect(!!found).to.eql(true); });",
+              "if (found) pm.environment.set('eventId', found.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Register Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{studentUsername}}\",\n  \"email\": \"{{studentEmail}}\",\n  \"password\": \"Pass1234!\",\n  \"role\": \"student\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Register student status 201', function () { pm.response.to.have.status(201); });",
+              "const body = pm.response.json();",
+              "pm.environment.set('studentId', body.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 - Login Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{studentEmail}}\",\n  \"password\": \"Pass1234!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login student status 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.environment.set('token', body.data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 - Student Registers for Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"seats\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Student registration status 201', function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 - Invalid Login (Negative)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{studentEmail}}\",\n  \"password\": \"wrong123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Invalid login status 401', function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9 - Duplicate Student Registration (Negative)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"seats\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Duplicate registration status 400', function () { pm.response.to.have.status(400); });",
+              "const body = pm.response.json();",
+              "const err = (body.errors && (body.errors.event || body.errors.seats || body.errors.venue)) || '';",
+              "pm.test('Duplicate message exists', function () { pm.expect(err.toLowerCase()).to.include('already'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Login Organizer Again",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{organizerEmail}}\",\n  \"password\": \"Pass1234!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Organizer relogin status 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.environment.set('token', body.data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 - Venue Conflict (Negative)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventName\": \"{{blockedEventName}}\",\n  \"eventType\": \"seminar\",\n  \"eventDate\": \"{{eventDate}}\",\n  \"timeSlot\": \"afternoon\",\n  \"venue\": \"conference-room-a\"\n}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Venue conflict status 400', function () { pm.response.to.have.status(400); });",
+              "const body = pm.response.json();",
+              "const venueErr = (body.errors && body.errors.venue) || '';",
+              "pm.test('Venue conflict message exists', function () { pm.expect(venueErr.toLowerCase()).to.include('already'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

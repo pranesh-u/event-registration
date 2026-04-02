@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Booking - Event Registration</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 id="pageTitle">Book Event Venue</h1>
+                <p id="pageSubtitle">Reserve a venue for your event</p>
+            </div>
+            <div class="header-actions">
+                <button id="dashboardBtn" class="btn btn-secondary" style="display: none;">Dashboard</button>
+                <button id="logoutBtn" class="btn btn-secondary" style="display: none;">Logout</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <form id="bookingForm" class="registration-form" novalidate>
+                <!-- Event Name -->
+                <div class="form-group">
+                    <label for="eventName" id="eventNameLabel">Event Name <span class="required">*</span></label>
+                    <input
+                        type="text"
+                        id="eventName"
+                        name="eventName"
+                        class="form-control"
+                        placeholder="Enter event name"
+                        required
+                    >
+                    <span id="eventNameError" class="error-message"></span>
+                </div>
+
+                <!-- Event Type -->
+                <div class="form-group">
+                    <label for="eventType" id="eventTypeLabel">Event Type <span class="required">*</span></label>
+                    <select id="eventType" name="eventType" class="form-control" required>
+                        <option value="">Select event type</option>
+                        <option value="tech-talk">Tech Talk</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="seminar">Seminar</option>
+                    </select>
+                    <span id="eventTypeError" class="error-message"></span>
+                </div>
+
+                <!-- Event Date -->
+                <div class="form-group">
+                    <label for="eventDate" id="eventDateLabel">Event Date <span class="required">*</span></label>
+                    <input
+                        type="date"
+                        id="eventDate"
+                        name="eventDate"
+                        class="form-control"
+                        required
+                    >
+                    <span id="eventDateError" class="error-message"></span>
+                </div>
+
+                <!-- Time Slot -->
+                <div class="form-group">
+                    <label for="timeSlot" id="timeSlotLabel">Time Slot <span class="required">*</span></label>
+                    <select id="timeSlot" name="timeSlot" class="form-control" required>
+                        <option value="">Select a time slot</option>
+                        <option value="morning">Morning</option>
+                        <option value="afternoon">Afternoon</option>
+                        <option value="evening">Evening</option>
+                    </select>
+                    <span id="timeSlotError" class="error-message"></span>
+                </div>
+
+                <!-- Venue -->
+                <div class="form-group">
+                    <label for="venue" id="venueLabel">Venue <span class="required">*</span></label>
+                    <select id="venue" name="venue" class="form-control" required>
+                        <option value="">Select a venue</option>
+                    </select>
+                    <span id="venueCapacity" class="capacity-info"></span>
+                    <span id="venueError" class="error-message"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="btn btn-primary">
+                        Book Venue
+                    </button>
+                    <button type="reset" id="resetBtn" class="btn btn-secondary">
+                        Reset
+                    </button>
+                </div>
+
+                <!-- Login Link -->
+                <div class="form-footer" id="loginFooter">
+                    <p>Already have an account? <a href="/login" id="loginLink">Login here</a></p>
+                </div>
+            </form>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Event Registration System</p>
+        </footer>
+    </div>
+
+    <script src="js/booking.js"></script>
+</body>
+</html>

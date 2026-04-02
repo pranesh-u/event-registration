@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Event Registration</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 id="pageTitle">Admin Panel</h1>
+                <p id="pageSubtitle">Welcome, <span id="adminName">Admin</span></p>
+            </div>
+            <div class="header-actions">
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Users Management -->
+            <div class="admin-card">
+                <h3>User Management</h3>
+
+                <!-- Create User Form -->
+                <div class="create-user-form">
+                    <h4>Create New User</h4>
+                    <form id="createUserForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newUsername">Username</label>
+                                <input type="text" id="newUsername" class="form-control" placeholder="Username" required>
+                                <span id="newUsernameError" class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="newEmail">Email</label>
+                                <input type="email" id="newEmail" class="form-control" placeholder="Email" required>
+                                <span id="newEmailError" class="error-message"></span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newPassword">Password</label>
+                                <input type="password" id="newPassword" class="form-control" placeholder="Password" required>
+                                <span id="newPasswordError" class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="newRole">Role</label>
+                                <select id="newRole" class="form-control" required>
+                                    <option value="">Select role</option>
+                                    <option value="student">Student</option>
+                                    <option value="organizer">Organizer</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                                <span id="newRoleError" class="error-message"></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create User</button>
+                    </form>
+                </div>
+
+                <!-- Users List -->
+                <div class="users-list">
+                    <h4>All Users</h4>
+                    <div id="usersList"></div>
+                </div>
+            </div>
+
+            <!-- Registrations Management -->
+            <div class="admin-card">
+                <h3>Registrations Management</h3>
+
+                <!-- Search -->
+                <div class="search-box">
+                    <input
+                        type="email"
+                        id="searchEmail"
+                        class="form-control"
+                        placeholder="Search by email"
+                    >
+                    <button type="button" id="searchBtn" class="btn btn-secondary">
+                        Search
+                    </button>
+                </div>
+                <span id="searchError" class="error-message"></span>
+
+                <!-- Search Results -->
+                <div id="searchResults" class="search-results"></div>
+
+                <!-- All Registrations -->
+                <div class="registrations-list">
+                    <h4>Event-wise Registrations</h4>
+                    <div id="registrationsList"></div>
+                </div>
+            </div>
+
+            <!-- Venues Info -->
+            <div class="admin-card">
+                <h3>Venues Overview</h3>
+                <div id="venuesList" class="venues-grid"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Event Registration System</p>
+        </footer>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
